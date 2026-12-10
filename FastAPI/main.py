@@ -1,72 +1,60 @@
-# from fastapi import FastAPI
+from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy.orm import Session
+import sqlalchemy
+import model
+import schemas
+import crud
+from database import engine,SessionLocal
 
-# app = FastAPI()
+app=FastAPI()
+model.Base.metadata.create_all(bind=engine)
 
-# @app.get("/")
-# def read_root():
-#     return {"message": "hello world"}
+def get_db():
+    db= SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+@app.post("/employees/",
+              response_model=schemas.EmployeeResponse)
+def create_employee(
+        employee: schemas.EmployeeCreate,
+        db:Session = Depends(get_db)):
+        return crud.create_employee(db, employee)
 
-app = FastAPI()
+@app.get("/employees/{emp_id}", response_model=schemas.EmployeeResponse)
+def get_employee(emp_id: int,
+                 db: Session = Depends(get_db)):
 
-# Student Class
-class Student(BaseModel):
-    roll_no: int
-    name: str
-    std: int
-    marks: float
+    employee = crud.get_employee_by_id(db, emp_id)
 
+    if not employee:
+        raise HTTPException(
+            status_code=404,
+            detail="Employee not found"
+        )
 
-# List to store students
-students = []
+    return employee
 
+@app.put("/employees/{emp_id}",
+         response_model=schemas.EmployeeResponse)
+def update_employee(
+    emp_id: int,
+    employee: schemas.EmployeeCreate,
+    db: Session = Depends(get_db)
+):
 
-# CREATE
-@app.post("/students")
-def add_student(student: Student):
-    for s in students:
-        if s.roll_no == student.roll_no:
-            return {"message": "Student already exists"}
+    updated_employee = crud.update_employee(
+        db,
+        emp_id,
+        employee
+    )
 
-    students.append(student)
-    return {"message": "Student added successfully"}
+    if not updated_employee:
+        raise HTTPException(
+            status_code=404,
+            detail="Employee not found"
+        )
 
-
-# READ
-@app.get("/students")
-def get_students():
-    return students
-
-
-# READ - Search by roll number
-@app.get("/students/{roll_no}")
-def get_student(roll_no: int):
-    for s in students:
-        if s.roll_no == roll_no:
-            return s
-
-    return {"message": "Student not found"}
-
-
-# UPDATE
-@app.put("/students/{roll_no}")
-def update_student(roll_no: int, student: Student):
-    for i in range(len(students)):
-        if students[i].roll_no == roll_no:
-            students[i] = student
-            return {"message": "Student updated successfully"}
-
-    return {"message": "Student not found"}
-
-
-# DELETE
-@app.delete("/students/{roll_no}")
-def delete_student(roll_no: int):
-    for s in students:
-        if s.roll_no == roll_no:
-            students.remove(s)
-            return {"message": "Student deleted successfully"}
-
-    return {"message": "Student not found"}
+    return updated_employee

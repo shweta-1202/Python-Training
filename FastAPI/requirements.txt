@@ -1,0 +1,6 @@
+FastApi 
+MySQL
+SQLALchemy
+pydantic
+uvicorn
+
