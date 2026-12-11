@@ -1,22 +1,28 @@
-from typing import Generator
 from sqlalchemy import create_engine
-from sqlalchemy.orm import Session, declarative_base, sessionmaker
+from sqlalchemy.engine import URL
+from sqlalchemy.orm import sessionmaker, declarative_base
 
-DATABASE_URI = "mysql+pymysql://root:Shweta%40123@localhost:3306/university"
+Database_URL = URL.create(
+    drivername="mysql+pymysql",
+    username="root",
+    password="Shweta@123",
+    host="localhost",
+    port=3306,
+    database="university_db"
+)
 
-engine = create_engine(DATABASE_URI, pool_pre_ping=True)
+engine = create_engine(Database_URL)
 
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
-    bind=engine,
+    bind=engine
 )
 
 Base = declarative_base()
 
 
-def get_db() -> Generator[Session, None, None]:
-    """Provide a transactional database session per request."""
+def get_db():
     db = SessionLocal()
     try:
         yield db
