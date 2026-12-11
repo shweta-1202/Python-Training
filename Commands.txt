@@ -1,0 +1,83 @@
+step 1. create Virtual Environment
+python -m venv .venv
+
+step 2. create requirement file
+#python
+fastapi
+sqlalchemy
+uvicorn
+pymysql
+pydantic
+
+then run the command 
+pip install -r requirements.txt
+
+
+step3: create a file Database.py
+
+
+Django Basic 
+step 1. create Virtual Environment
+python -m venv .venv
+ step 2 : instll Django
+pip install Django
+
+
+django-admin startproject my_tennis_club
+
+
+python manage.py runserver
+
+python manage.py startapp members
+
+
+python manage.py migrate
+python manage.py migrate
+python manage.py runserver
+
+
+
+Create a templates folder inside the members folder,
+and create a HTML file named myfirst.html.
+
+
+models.py file in the /members/ folder.
+
+
+from django.http import HttpResponse
+from django.template import loader
+
+def members(request):
+  template = loader.get_template('myfirst.html')
+  return HttpResponse(template.render())
+
+
+python manage.py makemigrations members
+
+
+python manage.py migrate
+
+
+python manage.py sqlmigrate members 0001
+
+to open shell
+python manage.py shell #to open python shell
+
+
+from members.models import Member
+Member.objects.all() #to show all objects
+
+member= Member(firstname='Vedika', lastname='Shete') 
+member.save() #to save the member
+
+Member.objects.all().values() #to show all members
+
+
+to update the member 
+ x=Member.objects.all()[0]
+ x.firstname
+'Sonal'
+ x.firstname = "Shine"
+ x.save()
+
+
