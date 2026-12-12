@@ -1,0 +1,22 @@
+
+{% extends "master.html" %}
+
+{% block title %}
+My Tennis Club - List of All Members
+{% endblock %}
+
+{% block content %}
+<p><a herf="/">Home</a></p>
+<h1>Members</h1>
+
+<ul>
+    {% for member in mymembers %}
+        <li>
+            <a href="details/{{ member.id }}/">
+                {{ member.firstname }} {{ member.lastname }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
