@@ -1,13 +1,15 @@
-from django .shortcuts import render, redirect
+
+from django.shortcuts import render, redirect
 from .models import Student
 from .forms import StudentForm
 
-#for class based view
-from django.views.generic import ListView
-from django.views.generic import DetailView
+# For class-based views
+from django.views.generic import ListView, DetailView
 
-#function based view
+
+# Function-based view: Create Student
 def student_create(request):
+
     if request.method == "POST":
         form = StudentForm(request.POST)
 
@@ -15,23 +17,24 @@ def student_create(request):
             form.save()
             return redirect('student_list')
 
-
     else:
         form = StudentForm()
 
     return render(
         request,
-        'stduent_form.html',
-        {'form':form}
+        'student_form.html',  # Corrected spelling
+        {'form': form}
     )
 
-# Class based view
+
+# Class-based view: Display Student List
 class StudentListView(ListView):
     model = Student
     template_name = 'student_list.html'
     context_object_name = 'students'
 
 
+# Class-based view: Display Student Details
 class StudentDetailView(DetailView):
     model = Student
     template_name = 'student_detail.html'
