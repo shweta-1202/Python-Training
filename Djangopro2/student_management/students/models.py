@@ -3,7 +3,7 @@ from django.db import models
 class Department(models.Model):
     name = models.CharField(max_length=100)
 
-    def _str_(self):
+    def __str__(self):
         return self.name
 
 
@@ -17,5 +17,5 @@ class Student(models.Model):
         on_delete=models.CASCADE
     )
 
-    def _str_(self):
+    def __str__(self):
         return self.name
