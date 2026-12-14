@@ -1,7 +1,7 @@
 from django.urls import path,include
 from rest_framework.routers import DefaultRouter
 
-from student_crud.studentsApi.views import StudentViewSet
+from .views import StudentViewSet
 
 router = DefaultRouter()
 router.register(r'studentsApi',StudentViewSet)
