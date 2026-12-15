@@ -1,13 +1,37 @@
 <!DOCTYPE html>
 <html>
-    <body>
-        <h2 id="title">Welcome Shweta!</h2>
-    <button onclick="changeText()">Click Me</button>
-<script>
-    function changeText(){
-        document.getElementById("title").innerHTML ="Welcome to JavaScript";
-    }
-</script>
+<body>
+
+    <h2 id="msg">Student Registration</h2>
+
+    <input type="text" id="name"
+           placeholder="Enter Name">
+
+    <br><br>
+
+    <button onclick="registerStudent()">
+        Register
+    </button>
+
+    <script>
+
+        let course = "JavaScript";
+
+        function registerStudent() {
+
+            let studentName =
+                document.getElementById("name").value;
+
+            if (studentName === "") {
+                alert("Please enter name");
+                return;
+            }
+
+            document.getElementById("msg").innerHTML =
+                studentName + " registered for " + course;
+        }
+
+    </script>
 
 </body>
 </html>
